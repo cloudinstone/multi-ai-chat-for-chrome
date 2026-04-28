@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Multi-AI Chat",
+  "version": "1.0.4",
+  "description": "同时向多个AI提问，提高AI助手的使用效率。支持 ChatGPT, Gemini, Claude, Grok, Perplexity 等主流平台。",
+  "permissions": [
+    "tabs",
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": [
+    "*://*.chatgpt.com/*",
+    "*://*.perplexity.ai/*",
+    "*://*.claude.ai/*",
+    "*://*.grok.com/*",
+    "*://*.deepseek.com/*",
+    "*://*.mistral.ai/*",
+    "*://*.gemini.google.com/*",
+    "*://*.doubao.com/*",
+    "*://*.moonshot.cn/*",
+    "*://*.x.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "MinionsHub"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["index.html", "index.js", "content.js", "lib/tailwind.min.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; frame-src *; child-src *;"
+  }
+}
